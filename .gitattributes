@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.min.js -diff
+*.map -diff
+.claude export-ignore
+.github export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+.vscode export-ignore
+docs export-ignore
