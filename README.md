@@ -1,5 +1,7 @@
 # PhysLab Submission (Moodle Assignment Submission Plugin)
 
+**Website:** [PhysLab on CodeLab Edu](https://codelabedu.com/physics-lab-simulations-moodle) · [playground](https://codelabedu.com/play-physlab) · [free question packs](https://codelabedu.com/packs)
+
 **PhysLab** (`assignsubmission_physlab`) lets students run interactive physics experiments, record measurement tables, make POE predictions and write lab conclusions directly inside a Moodle **Assignment**, and lets teachers review the seeded experiment and data in the Moodle Grader interface.
 
 ## Requirements
