@@ -61,9 +61,8 @@ final class locallib_test extends \advanced_testcase {
         $this->assertTrue($plugin->is_empty($submission));
 
         // Oversized payload is rejected with a clear error message instead of silently saving empty.
-        $toobig = (object) [
-            assign_submission_physlab::FIELD => json_encode(['notes' => str_repeat('a', assign_submission_physlab::MAX_BYTES + 100)]),
-        ];
+        $notes = str_repeat('a', assign_submission_physlab::MAX_BYTES + 100);
+        $toobig = (object) [assign_submission_physlab::FIELD => json_encode(['notes' => $notes])];
         $this->assertFalse($plugin->save($submission, $toobig));
         $this->assertNotEmpty($plugin->get_error());
 
