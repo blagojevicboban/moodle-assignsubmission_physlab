@@ -47,13 +47,17 @@ const parseRecord = (raw) => {
  * @param {string} preset
  * @param {number} seed
  * @param {Object} state
+ * @param {boolean} [readonly]
  * @returns {HTMLDivElement}
  */
-const createEmbedDiv = (preset, seed, state) => {
+const createEmbedDiv = (preset, seed, state, readonly = false) => {
     const div = document.createElement('div');
     div.className = 'physlab-embed';
     div.dataset.physlab = '1';
     div.dataset.preset = state.preset || preset;
+    if (readonly) {
+        div.dataset.readonly = '1';
+    }
     if (state.seed || seed) {
         div.dataset.seed = String(state.seed || seed);
     }
@@ -141,7 +145,7 @@ export const initViewer = async(hostId, payload, defaultPreset = 'lab-g-pendulum
     }
     const state = parseRecord(payload);
     host.textContent = '';
-    const embed = createEmbedDiv(defaultPreset, state.seed || 1, state);
+    const embed = createEmbedDiv(defaultPreset, state.seed || 1, state, true);
     host.appendChild(embed);
     if (state.notes) {
         const notesWrap = document.createElement('div');

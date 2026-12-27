@@ -34,8 +34,64 @@ class assign_submission_physlab extends assign_submission_plugin {
     /** @var string Name of the form field holding the serialized submission payload. */
     const FIELD = 'assignsubmission_physlab_data';
 
-    /** @var int Maximum serialized submission size in bytes. */
-    const MAX_BYTES = 131072;
+    /** @var int Maximum serialized submission size in bytes (256 KB). */
+    const MAX_BYTES = 262144;
+
+    /** @var string[] Laboratory exercise presets. */
+    private const LAB_PRESETS = [
+        'lab-g-pendulum', 'lab-energy-pendulum', 'lab-reaction-time', 'lab-salt-freezing',
+        'lab-mixing-water', 'lab-ohm', 'lab-tangent-galvanometer', 'lab-laser-divergence',
+        'measure-ruler', 'measure-stopwatch',
+    ];
+
+    /** @var string[] Predict-observe-explain presets. */
+    private const POE_PRESETS = [
+        'newton-second', 'newton-third', 'weightlessness', 'loop-the-loop', 'newton-tube',
+        'archimedes', 'thermal-expansion', 'water-anomaly', 'faraday-cage', 'motor-commutator',
+        'induction-speed', 'spring-period', 'pendulum-period', 'half-life-prediction',
+    ];
+
+    /** @var string[] Selected sandbox/project presets for open lab reports. */
+    private const SIM_PRESETS = [
+        'uniform-motion', 'accelerated-motion', 'braking', 'inclined-plane', 'projectile',
+        'calorimeter', 'phase-changes', 'first-law', 'heat-engine', 'project-led-lamp',
+        'coulomb-law', 'faraday-induction', 'spring-oscillator', 'resonance',
+        'refraction', 'thin-lens', 'photoelectric-effect', 'half-life', 'kepler-laws',
+    ];
+
+    /**
+     * Build grouped preset options with localized titles from filter_physlab.
+     *
+     * @param string $current Currently saved preset ID, if any.
+     * @return array[]
+     */
+    public static function preset_options(string $current = ''): array {
+        $label = static function (string $id): string {
+            $key = 'preset_' . $id . '_title';
+            if (get_string_manager()->string_exists($key, 'filter_physlab')) {
+                return get_string($key, 'filter_physlab') . ' (' . $id . ')';
+            }
+            return $id;
+        };
+        $groups = [
+            get_string('group_labs', 'assignsubmission_physlab') => array_combine(
+                self::LAB_PRESETS,
+                array_map($label, self::LAB_PRESETS)
+            ),
+            get_string('group_poe', 'assignsubmission_physlab') => array_combine(
+                self::POE_PRESETS,
+                array_map($label, self::POE_PRESETS)
+            ),
+            get_string('group_simulations', 'assignsubmission_physlab') => array_combine(
+                self::SIM_PRESETS,
+                array_map($label, self::SIM_PRESETS)
+            ),
+        ];
+        if ($current !== '' && !in_array($current, array_merge(self::LAB_PRESETS, self::POE_PRESETS, self::SIM_PRESETS), true)) {
+            $groups[get_string('group_simulations', 'assignsubmission_physlab')][$current] = $label($current);
+        }
+        return $groups;
+    }
 
     /**
      * Get the name of the submission plugin.
@@ -88,15 +144,15 @@ class assign_submission_physlab extends assign_submission_plugin {
      * @return void
      */
     public function get_settings(MoodleQuickForm $mform) {
+        $current = (string) ($this->get_config('preset') ?: 'lab-g-pendulum');
         $mform->addElement(
-            'text',
+            'selectgroups',
             'assignsubmission_physlab_preset',
             get_string('preset', 'assignsubmission_physlab'),
-            ['size' => 30]
+            self::preset_options($current)
         );
-        $mform->setType('assignsubmission_physlab_preset', PARAM_ALPHANUMEXT);
         $mform->addHelpButton('assignsubmission_physlab_preset', 'preset', 'assignsubmission_physlab');
-        $mform->setDefault('assignsubmission_physlab_preset', (string) ($this->get_config('preset') ?: 'lab-g-pendulum'));
+        $mform->setDefault('assignsubmission_physlab_preset', $current);
         $mform->hideIf('assignsubmission_physlab_preset', 'assignsubmission_physlab_enabled', 'notchecked');
 
         $mform->addElement(
@@ -175,6 +231,10 @@ class assign_submission_physlab extends assign_submission_plugin {
     public function save(stdClass $submission, stdClass $data) {
         global $DB;
         $raw = (string) ($data->{self::FIELD} ?? '');
+        if (strlen(trim($raw)) > self::MAX_BYTES) {
+            $this->set_error(get_string('error_toolarge', 'assignsubmission_physlab', (int) (self::MAX_BYTES / 1024)));
+            return false;
+        }
         [$payload, $count] = $this->parse_payload($raw);
         $existing = $this->get_record((int) $submission->id);
         if ($existing) {

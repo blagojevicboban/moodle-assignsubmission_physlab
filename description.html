@@ -6,11 +6,14 @@
     <a href="https://moodle.org" target="_blank" rel="noreferrer noopener"><img src="https://img.shields.io/badge/Moodle-4.5%20to%205.3-orange.svg" alt="Moodle 4.5 to 5.3"></a>
     <a href="https://github.com/blagojevicboban/moodle-assignsubmission_physlab" target="_blank" rel="noreferrer noopener"><img src="https://img.shields.io/badge/License-GPL%20v3-blue.svg" alt="License GPL v3"></a>
   </div>
+  <p><strong>Live demo:</strong> <a href="https://demo.codelabedu.com">https://demo.codelabedu.com</a></p>
 
   <hr>
-  <p><strong>What's New in v0.1.0</strong></p>
+  <p><strong>What's New in v0.2.0</strong></p>
   <ul>
-    <li><strong>First release:</strong> PhysLab as an assignment submission type, with the viewer for the teacher in the grader, backup and restore, and the Privacy API.</li>
+    <li><strong>Grouped preset picker:</strong> teachers choose the experiment from a grouped dropdown (laboratory exercises, POE experiments and simulations) instead of typing an internal ID.</li>
+    <li><strong>Read-only grader view:</strong> submitted experiments open in read-only mode in the grader so measurement rows and predictions cannot be modified accidentally.</li>
+    <li><strong>Higher submission limit and validation:</strong> maximum payload raised to 256 KB with a clear validation message if exceeded.</li>
   </ul>
 
   <hr>
@@ -23,10 +26,20 @@
   </ul>
 
   <hr>
+  <p><strong>The PhysLab plugins</strong></p>
+  <ul>
+    <li><strong>filter_physlab:</strong> shows the embedded exercises and holds the simulations. Required.</li>
+    <li><strong>PhysLab for TinyMCE (tiny_physlab):</strong> an editor button to insert an exercise into any Moodle text.</li>
+    <li><strong>PhysLab question type (qtype_physlab):</strong> quiz questions checked on the server.</li>
+    <li><strong>PhysLab assignment submission (assignsubmission_physlab, this plugin):</strong> interactive physics lab reports submitted in a Moodle Assignment.</li>
+  </ul>
+
+  <hr>
   <p><strong>Requirements</strong></p>
   <ul>
     <li><strong>Moodle:</strong> 4.5 LTS to 5.3.</li>
     <li><strong>PhysLab (filter_physlab):</strong> the lab itself, which provides the editor and the viewer. Install it first.</li>
+    <li><strong>Maturity:</strong> beta.</li>
   </ul>
 
   <hr>
