@@ -199,25 +199,25 @@ class assign_submission_physlab extends assign_submission_plugin {
         $mform->addElement('hidden', self::FIELD, $stored);
         $mform->setType(self::FIELD, PARAM_RAW);
         $hostid = 'assignsubmission_physlab_editor_' . ($submission ? (int) $submission->id : 0);
-        $mform->addElement(
-            'static',
-            'assignsubmission_physlab_host',
-            get_string('submissionlabel', 'assignsubmission_physlab'),
-            html_writer::div('', 'assignsubmission_physlab_container', ['id' => $hostid])
-        );
         global $USER;
         $seed = (int) $this->get_config('seed');
         if ($seed === 0) {
             $userid = $submission && !empty($submission->userid) ? (int) $submission->userid : (int) $USER->id;
             $seed = abs(crc32($this->assignment->get_instance()->id . ':' . $userid)) % 999999 + 1;
         }
-        $args = [
-            $hostid,
-            self::FIELD,
-            (string) ($this->get_config('preset') ?: 'lab-g-pendulum'),
-            $seed,
-        ];
-        $PAGE->requires->js_call_amd('assignsubmission_physlab/editor', 'initEditor', $args);
+        $mform->addElement(
+            'static',
+            'assignsubmission_physlab_host',
+            get_string('submissionlabel', 'assignsubmission_physlab'),
+            html_writer::div('', 'assignsubmission_physlab_container', [
+                'id' => $hostid,
+                'data-settings' => json_encode([
+                    'preset' => (string) ($this->get_config('preset') ?: 'lab-g-pendulum'),
+                    'seed' => $seed,
+                ]),
+            ])
+        );
+        $PAGE->requires->js_call_amd('assignsubmission_physlab/editor', 'initEditor', [$hostid, self::FIELD]);
         return true;
     }
 
@@ -280,13 +280,14 @@ class assign_submission_physlab extends assign_submission_plugin {
             return '';
         }
         $hostid = 'assignsubmission_physlab_view_' . (int) $submission->id;
-        $args = [
-            $hostid,
-            (string) $rec->payload,
-            (string) ($this->get_config('preset') ?: 'lab-g-pendulum'),
-        ];
-        $PAGE->requires->js_call_amd('assignsubmission_physlab/editor', 'initViewer', $args);
-        return html_writer::div('', 'assignsubmission_physlab_container', ['id' => $hostid]);
+        $PAGE->requires->js_call_amd('assignsubmission_physlab/editor', 'initViewer', [$hostid]);
+        return html_writer::div('', 'assignsubmission_physlab_container', [
+                'id' => $hostid,
+                'data-payload' => (string) $rec->payload,
+                'data-settings' => json_encode([
+                    'preset' => (string) ($this->get_config('preset') ?: 'lab-g-pendulum'),
+                ]),
+            ]);
     }
 
     /**

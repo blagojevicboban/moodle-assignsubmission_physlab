@@ -75,15 +75,14 @@ const createEmbedDiv = (preset, seed, state, readonly = false) => {
  *
  * @param {string} hostId
  * @param {string} fieldName
- * @param {string} preset
- * @param {number} seed
  */
-export const initEditor = async(hostId, fieldName, preset = 'lab-g-pendulum', seed = 1) => {
+export const initEditor = async(hostId, fieldName) => {
     const host = document.getElementById(hostId);
     const input = document.querySelector(`input[name="${fieldName}"]`);
     if (!host || !input) {
         return;
     }
+    const {preset = 'lab-g-pendulum', seed = 1} = JSON.parse(host.dataset.settings || '{}');
     const saved = parseRecord(input.value);
     const state = {
         schema: 'physlab-submission-v1',
@@ -134,15 +133,15 @@ export const initEditor = async(hostId, fieldName, preset = 'lab-g-pendulum', se
 /**
  * Mount the PhysLab review viewer for grading and student review.
  *
- * @param {string} hostId
- * @param {string} payload
- * @param {string} defaultPreset
+ * @param {string} hostId element with data-payload and data-settings
  */
-export const initViewer = async(hostId, payload, defaultPreset = 'lab-g-pendulum') => {
+export const initViewer = async(hostId) => {
     const host = document.getElementById(hostId);
-    if (!host || !payload) {
+    const payload = host?.dataset.payload;
+    if (!payload) {
         return;
     }
+    const {preset: defaultPreset = 'lab-g-pendulum'} = JSON.parse(host.dataset.settings || '{}');
     const state = parseRecord(payload);
     host.textContent = '';
     const embed = createEmbedDiv(defaultPreset, state.seed || 1, state, true);
