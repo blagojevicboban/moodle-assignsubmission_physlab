@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 (2027-01-02)
+
+- Expanded the grouped preset picker to all 94 PhysLab exercises (10 labs, 14 POE and 70 simulations and projects).
+- Added German, Spanish, French, Italian, Polish and Portuguese UI translations (excluded from release archive for AMOS).
+- Added Behat smoke test for the assignment submission workspace.
+- Requires `filter_physlab` 1.1.0 (`2027010200`).
+
 ## 0.2.1 (2027-01-01)
 
 - Fixed (#1): the saved work and the settings of the exercise reach JavaScript as data attributes of the element, not as js_call_amd arguments, which Moodle limits to 1024 characters. A developer debugging notice on the submission pages is gone.

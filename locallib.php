@@ -51,12 +51,27 @@ class assign_submission_physlab extends assign_submission_plugin {
         'induction-speed', 'spring-period', 'pendulum-period', 'half-life-prediction',
     ];
 
-    /** @var string[] Selected sandbox/project presets for open lab reports. */
+    /** @var string[] All sandbox, demonstration and project presets for open lab reports. */
     private const SIM_PRESETS = [
-        'uniform-motion', 'accelerated-motion', 'braking', 'inclined-plane', 'projectile',
-        'calorimeter', 'phase-changes', 'first-law', 'heat-engine', 'project-led-lamp',
-        'coulomb-law', 'faraday-induction', 'spring-oscillator', 'resonance',
-        'refraction', 'thin-lens', 'photoelectric-effect', 'half-life', 'kepler-laws',
+        'units-convert', 'vector-add',
+        'uniform-motion', 'accelerated-motion', 'braking', 'relative-velocity',
+        'friction-horizontal', 'inclined-plane', 'forces-diagram', 'lift-weight',
+        'energy-pendulum', 'lever', 'inclined-plane-machine',
+        'projectile', 'gravitation',
+        'atmospheric-pressure', 'buoyancy', 'capillarity',
+        'temperature-scales', 'calorimeter', 'phase-changes', 'house-insulation', 'greenhouse-effect',
+        'first-law', 'heat-engine', 'project-led-lamp', 'project-house-insulation',
+        'coulomb-law', 'field-lines', 'potential-voltage', 'electroscope', 'lightning-rod',
+        'magnet-field', 'oersted', 'electromagnet', 'charged-particle', 'electric-motor',
+        'faraday-induction', 'ac-generator', 'dc-generator', 'transformer', 'power-transmission',
+        'project-war-of-currents',
+        'spring-oscillator', 'resonance',
+        'wave-types', 'sound-tone', 'doppler', 'noise-level',
+        'refraction', 'total-reflection', 'plane-mirror', 'curved-mirror', 'thin-lens', 'magnifying-glass',
+        'prism-dispersion', 'human-eye',
+        'photoelectric-effect', 'hydrogen-spectrum', 'xray-tube', 'laser-emission',
+        'binding-energy', 'half-life', 'radiation-shielding', 'alpha-paper', 'project-nuclear-safety',
+        'kepler-laws', 'solar-system-model', 'hubble-law', 'hr-diagram',
     ];
 
     /**
